@@ -43,7 +43,7 @@ function img(i) { const m = new Image(); m.src = urls[i]; m.alt = `${i + 1}-sahi
 
 // ovozlar oldindan to'liq yuklanadi: server Range'ni qo'llamasa ham istalgan joyga o'tish ishlaydi
 async function preload() { for (const v of book.voices) try { const r = await fetch(base + v.audio); if (!r.ok) continue; v.blob = URL.createObjectURL(await r.blob()); if (v === voice && audio.paused && !audio.currentTime) audio.src = v.blob; } catch {} }
-function start() { preload();
+function start() { if (!window.STREAM) preload();
   $('load').remove(); $('bg').style.backgroundImage = `url("${book.bg ? base + book.bg : urls[0]}")`; build(0); requestAnimationFrame(() => shell.classList.add('on'));
   const m = mem.get(); if (m.page > 1 && m.page < N - 1) { const b = $('resume'); b.textContent = `${m.page + 1}-sahifadan davom etish`; b.hidden = false; b.onclick = () => { b.hidden = true; go(m.page); }; setTimeout(() => b.hidden = true, 7000); }
   else if (matchMedia('(pointer:coarse)').matches && !TOUCH()) note('Barmog‘ingiz bilan varaqlang');
