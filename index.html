@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Маҳалладаги молиявий имконият ва ресурслар ҳақида қўлланма</title>
+<meta name="claude:search" content="A 24-page official guide in Uzbek on loans, subsidies, grants and interest-free advances available in mahallas, shown as a realistic page-turning book. Readers swipe pages, zoom in, jump from a page grid and open the cited legal acts. Deep teal background with blurred cover art; also known as a flipbook or digital handbook.">
+<meta name="theme-color" content="#0d2f3f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header>
+  <h1 id="title">Маҳалладаги молиявий имконият ва ресурслар ҳақида қўлланма</h1>
+  <nav>
+    <button id="bGrid" aria-label="Barcha sahifalar" title="Barcha sahifalar"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+    <button id="bZoom" aria-label="Kattalashtirish" title="Kattalashtirish"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></button>
+    <a id="bDown" aria-label="PDF yuklab olish" title="PDF yuklab olish" hidden download><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4L12 15.5 16.500 11M5 19.500h14"/></svg></a>
+    <button id="bFull" aria-label="To‘liq ekran" title="To‘liq ekran" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </nav>
+</header>
+<main id="stage">
+  <button class="arrow" id="prev" aria-label="Oldingi sahifa"><svg viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button>
+  <div id="shell"><div id="floor"></div><div class="edge l"></div><div class="edge r"></div><div id="mount"></div></div>
+  <button class="arrow" id="next" aria-label="Keyingi sahifa"><svg viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></svg></button>
+  <div id="pager"><button id="pPrev" aria-label="Oldingi sahifa"><svg viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button><span id="pNum"></span><button id="pNext" aria-label="Keyingi sahifa"><svg viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></svg></button></div>
+  <div id="load" role="status"><i></i><span>Kitob ochilmoqda…</span></div>
+  <p id="hint" hidden>Barmog‘ingiz bilan varaqlang</p>
+</main>
+<footer>
+  <div id="voice" class="seg" role="group" aria-label="Ovozni tanlash" hidden></div>
+  <div id="rates" role="group" aria-label="Audio tezligi" hidden></div>
+  <div id="player" hidden>
+    <button id="play" aria-label="Tinglash"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.200v13.600L19 12z"/><path class="pa" d="M7.500 5.500h3.200v13H7.500zM13.300 5.500h3.200v13h-3.200z"/></svg></button>
+    <div id="track"><input id="seek" class="rng" type="range" min="0" max="1000" value="0" aria-label="Audio joyi"><div id="marks"></div></div>
+    <span id="time">0:00</span>
+    <button id="speed" aria-label="Tezlik">1×</button>
+    <button id="pClose" aria-label="Pleyerni yopish"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="tabs">
+    <button id="tRead" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.500c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zm0 0V20"/></svg>O‘qish</button>
+    <button id="tListen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14.500h3.500v6H5.500A1.500 1.500 0 0 1 4 19zM20 14.500h-3.500v6h2A1.500 1.500 0 0 0 20 19z"/></svg>Tinglash</button>
+    <button id="tWatch" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Ko‘rish</button>
+  </div>
+</footer>
+<div id="video" class="sheet" role="dialog" aria-label="Video" hidden><button class="x" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="vpick"><div class="seg" id="vList"></div><div class="seg" id="vVoice" role="group" aria-label="Video ovozi"></div></div><div id="vbox"><video playsinline preload="none"></video><div id="vbar"><button id="vPlay" aria-label="Boshlash yoki to‘xtatish"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.200v13.600L19 12z"/><path class="pa" d="M7.500 5.500h3.200v13H7.500zM13.300 5.500h3.200v13h-3.200z"/></svg></button><input id="vSeek" class="rng" type="range" min="0" max="1000" value="0" aria-label="Video joyi"><span id="vTime">0:00</span></div></div><button id="vTurn"><svg viewBox="0 0 24 24"><rect x="3" y="8.500" width="18" height="11" rx="2.500"/><path d="M8 5.500A7 7 0 0 1 16.500 5M17 2v3.300h-3.300"/></svg><span>Yonboshlatib ko‘rish</span></button></div>
+<div id="grid" class="sheet" role="dialog" aria-label="Barcha sahifalar" hidden><button class="x" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="cells"></div></div>
+<div id="zoom" class="sheet" role="dialog" aria-label="Kattalashtirilgan sahifa" hidden><button class="x" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="pan"></div></div>
+<button id="resume" hidden></button>
+<audio id="audio" preload="metadata"></audio>
+<script>window.BOOK_ID="1"</script>
+<script src="vendor/page-flip.browser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
